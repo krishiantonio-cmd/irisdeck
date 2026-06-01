@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Clayworks x IRIS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a08;
+  --fg:#f0ede6;
+  --fg-dim:#6b6860;
+  --fg-mid:#9e9b94;
+  --accent:#c8b89a;
+  --rule:rgba(240,237,230,0.1);
+  --serif:'EB Garamond',Georgia,serif;
+  --mono:'DM Mono',monospace;
+}
+html,body{
+  height:100%;background:var(--bg);color:var(--fg);
+  font-family:var(--serif);overflow:hidden;
+}
+
+/* ── DESKTOP: full-screen slides ── */
+.deck{width:100vw;height:100vh;position:relative}
+.slide{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  padding:clamp(1.8rem,4vw,4rem) clamp(2rem,7vw,8rem);
+  opacity:0;pointer-events:none;transition:opacity 0.4s ease;
+  overflow:hidden;
+}
+.slide.active{opacity:1;pointer-events:all}
+
+.topbar{
+  flex-shrink:0;
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:1.2rem;border-bottom:0.5px solid var(--rule);
+  font-family:var(--mono);font-size:10px;letter-spacing:0.08em;
+  color:var(--fg-dim);text-transform:uppercase;margin-bottom:2rem;
+}
+.footer{
+  flex-shrink:0;
+  margin-top:auto;padding-top:1.2rem;border-top:0.5px solid var(--rule);
+  display:flex;justify-content:space-between;
+  font-family:var(--mono);font-size:10px;color:var(--fg-dim);
+}
+.slide-body{
+  flex:1;display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;min-height:0;
+}
+
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;color:var(--fg-dim);text-transform:uppercase;margin-bottom:1rem}
+h1{font-size:clamp(2.4rem,5.5vw,5.2rem);font-weight:400;line-height:1.05;letter-spacing:-0.02em;margin-bottom:1rem}
+h1 em{font-style:italic;color:var(--accent)}
+.sub{font-size:clamp(0.9rem,1.5vw,1.12rem);color:var(--fg-mid);line-height:1.65;max-width:52ch}
+
+.col-label{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;color:var(--fg-dim);text-transform:uppercase;margin-bottom:1.2rem}
+
+.row{padding:1.1rem 0;border-top:0.5px solid var(--rule)}
+.row-title{font-size:1rem;margin-bottom:0.25rem}
+.row-body{font-size:0.87rem;color:var(--fg-mid);line-height:1.6}
+
+.big-num{font-size:clamp(6rem,14vw,12rem);font-weight:400;line-height:0.9;letter-spacing:-0.04em;color:var(--fg)}
+.big-label{font-size:clamp(1.1rem,2.5vw,2rem);color:var(--fg-mid);margin-top:0.75rem;line-height:1.3}
+.mono-note{margin-top:1.5rem;font-family:var(--mono);font-size:10px;color:var(--fg-dim);line-height:1.8;letter-spacing:0.04em}
+
+.q-block{padding:1.2rem 0;border-top:0.5px solid var(--rule)}
+.q-label{font-family:var(--mono);font-size:9.5px;color:var(--fg-dim);letter-spacing:0.1em;margin-bottom:0.4rem}
+.q-text{font-size:1.05rem;line-height:1.4}
+.q-text em{font-style:italic;color:var(--accent)}
+
+.cta{margin-top:1.5rem}
+.cta-sub{font-family:var(--mono);font-size:10px;color:var(--fg-dim);margin-bottom:0.3rem}
+.cta-name{font-size:1rem;color:var(--fg-mid)}
+.cta-email{font-family:var(--mono);font-size:10px;color:var(--accent);margin-top:0.2rem}
+
+.nav{position:fixed;bottom:2rem;right:2rem;display:flex;gap:0.75rem;z-index:100}
+.nav button{
+  background:none;border:0.5px solid var(--rule);color:var(--fg-dim);
+  font-family:var(--mono);font-size:10px;padding:0.5rem 1rem;
+  cursor:pointer;transition:all 0.2s;letter-spacing:0.06em;
+  -webkit-tap-highlight-color:transparent;
+}
+.nav button:hover,.nav button:active{border-color:var(--accent);color:var(--accent)}
+
+/* ── MOBILE: scrollable single-column ── */
+@media (max-width: 700px) {
+  html,body{overflow:auto;height:auto}
+  .deck{height:auto;overflow:visible}
+
+  .slide{
+    position:relative;inset:auto;
+    display:none;flex-direction:column;
+    padding:2rem 1.5rem;
+    opacity:1;pointer-events:all;
+    overflow:visible;
+    min-height:100svh;
+  }
+  .slide.active{display:flex}
+
+  .slide-body{
+    grid-template-columns:1fr;
+    gap:2.5rem;
+    align-items:start;
+    flex:none;
+    margin-bottom:2rem;
+  }
+
+  h1{font-size:2.6rem}
+  .sub{font-size:1rem;max-width:100%}
+  .big-num{font-size:5.5rem}
+  .big-label{font-size:1.3rem}
+  .q-text{font-size:1rem}
+  .row-body{font-size:0.9rem}
+
+  .topbar{margin-bottom:1.5rem;font-size:9px}
+  .footer{margin-top:2rem}
+
+  .nav{
+    position:fixed;bottom:1.2rem;right:1.2rem;
+    bottom:calc(1.2rem + env(safe-area-inset-bottom));
+  }
+  .nav button{font-size:11px;padding:0.55rem 1.1rem}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="s1">
+  <div class="topbar">
+    <span>CLAYWORKS x IRIS</span>
+    <span>JUNE 2026</span>
+  </div>
+
+  <div class="slide-body">
+    <div>
+      <div class="kicker">For the IRIS team</div>
+      <h1>We fill<br>your pipe&shy;line.<br><em>Guaranteed.</em></h1>
+      <p class="sub" style="margin-top:1rem">Clayworks runs signal-driven outbound for B2B companies with great technology and not enough pipeline. We book qualified meetings directly onto your calendar, with a guaranteed minimum of 5 per month.</p>
+    </div>
+
+    <div>
+      <div class="col-label">What we do for IRIS</div>
+
+      <div class="row">
+        <div class="row-title">Find the right buyers</div>
+        <div class="row-body">We track signals specific to IRIS: contact centres posting agent roles, B2B SaaS platforms adding voice features, defence and motorsport procurement cycles, hardware OEMs evaluating embedded audio. Each product line gets its own ICP and target list.</div>
+      </div>
+      <div class="row">
+        <div class="row-title">Reach them with the right message</div>
+        <div class="row-body">Every touch is personalised to a real signal about that prospect. Not a template. Written as if it came from IRIS, referencing why the timing is right for them specifically. Email, LinkedIn, phone.</div>
+      </div>
+      <div class="row">
+        <div class="row-title">Hand you a booked meeting</div>
+        <div class="row-body">Not leads. Not MQLs. Confirmed, criteria-matched meetings on the IRIS team's calendar. Your people show up to a conversation that is already warm.</div>
+      </div>
+      <div class="row" style="border-bottom:0.5px solid var(--rule)">
+        <div class="row-title">Already proven in this space</div>
+        <div class="row-body">We work with companies selling into contact centres, enterprise IT, and mission-critical industries. The outbound playbook for hardware and SDK sales is different from SaaS. We know the difference.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>CLAYWORKS x IRIS</span>
+    <span>01 / 02</span>
+  </div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="s2">
+  <div class="topbar">
+    <span>CLAYWORKS x IRIS</span>
+    <span>JUNE 2026</span>
+  </div>
+
+  <div class="slide-body">
+    <div>
+      <div class="kicker">The guarantee</div>
+      <div class="big-num">5</div>
+      <div class="big-label">qualified meetings<br>per month, guaranteed.</div>
+      <div class="mono-note">
+        Minimum 5 booked meetings per month.<br>
+        Matched to criteria you define.<br>
+        Or Clayworks runs until they land.
+      </div>
+    </div>
+
+    <div>
+      <div class="col-label">Three things worth a call</div>
+
+      <div class="q-block">
+        <div class="q-label">Q · 01</div>
+        <div class="q-text">Which product is the <em>biggest growth priority</em> right now: Clarity for contact centres, the SDK for platforms, or VIPER for hardware partners?</div>
+      </div>
+      <div class="q-block">
+        <div class="q-label">Q · 02</div>
+        <div class="q-text">Is the current pipeline mostly <em>inbound and partnerships</em>, and where does outbound fit in the sales motion today?</div>
+      </div>
+      <div class="q-block" style="border-bottom:0.5px solid var(--rule)">
+        <div class="q-label">Q · 03</div>
+        <div class="q-text">What does a <em>perfect meeting</em> look like for IRIS: industry, role, company size, buying stage?</div>
+      </div>
+
+      <div class="cta">
+        <div class="cta-sub">20 minutes. No deck. Just the conversation.</div>
+        <div class="cta-name">Iya Antonio · Clayworks</div>
+        <div class="cta-email">iya@clayworks.io</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>CLAYWORKS x IRIS</span>
+    <span>02 / 02</span>
+  </div>
+</div>
+
+</div>
+
+<div class="nav">
+  <button id="prev" onclick="go(-1)">← prev</button>
+  <button id="next" onclick="go(1)">next →</button>
+</div>
+
+<script>
+let cur=1,total=2;
+function go(d){
+  var prev=document.getElementById('s'+cur);
+  cur=Math.max(1,Math.min(total,cur+d));
+  var next=document.getElementById('s'+cur);
+  prev.classList.remove('active');
+  next.classList.add('active');
+  // on mobile, scroll to top
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('prev').style.opacity=cur===1?'0.3':'1';
+  document.getElementById('next').style.opacity=cur===total?'0.3':'1';
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ')go(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')go(-1);
+});
+
+// swipe support for mobile
+var ts=0,tx=0;
+document.addEventListener('touchstart',function(e){ts=e.touches[0].clientX;},{ passive:true });
+document.addEventListener('touchend',function(e){
+  tx=e.changedTouches[0].clientX;
+  var diff=ts-tx;
+  if(Math.abs(diff)>50){diff>0?go(1):go(-1);}
+},{ passive:true });
+
+go(0);
+</script>
+</body>
+</html>
